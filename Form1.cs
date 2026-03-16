@@ -21,41 +21,85 @@ namespace WinformsPetLove
             InitializeComponent();
         }
         /// <summary>
-        /// Ao clicar o código irá visualizar os dados
+        /// Evento executado ao carregar o formulário
+        /// Aqui configuramos o ListView
         /// </summary>
-        /// <param name="sender">Botão de btnObterDados</param>
-        /// <param name="e">o Evento de click</param>
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            //Define o modo de visualização como tabela (colunas), ja q temn q usar listview
+            lViewDados.View = View.Details;
+
+            //Permite selecionar a linha inteira: quando o usuario clica, seleciona a linha toda, não só a primeira coluna.
+            lViewDados.FullRowSelect = true;
+
+            //Mostra linhas de grade
+            lViewDados.GridLines = true;
+
+            //Adiciona colunas no ListView
+            lViewDados.Columns.Add("Nome", 120);
+            lViewDados.Columns.Add("Tipo", 100);
+            lViewDados.Columns.Add("Raça", 150);
+            lViewDados.Columns.Add("Idade", 80);
+        }
+
+        /// <summary>
+        /// Evento do botão que lê o arquivo e exibe os dados
+        /// </summary>
         private void btnObterDados_Click(object sender, EventArgs e)
         {
-            //Vamos voltar nessa linha
-            //Nomeou o dialogo de leitura
+            //Define o título da janela de seleção
             leitura.Title = "Selecione o arquivo que contem os dados";
-            //Verificar se deu tudo certo ao clicar em OK, após selecionar o dado
-            //Se ao obter o caminho deu certo, continua, caso contrário, encerra
+
+            //Se o usuário cancelar, não faz nada
             if (leitura.ShowDialog() != DialogResult.OK) return;
-            //Obtendo o caminhodo arquivo
+
+            // Obtém o caminho do arquivo
             caminho = leitura.FileName;
-            //Tenta executar o trecho do codigo
+
             try
             {
-                //Ao digitar o comando , lembra-se de clicar na lampada com x
-                //Depois de clicar na lampada, clique em "using System.IO;"
-                //A criação de variavel com o var, precisa da atribuição na sequencia
-                //O file ira fazer a leitura dos dados dentro do arquivo que passei o caminho
+                //Lê todo o conteúdo do arquivo
                 var textoLido = File.ReadAllText(caminho);
-                //Extrair texto
-                string[] linhas = textoLido.ToString().Split('\n');
-                //For (int i = 0; i < linhas.length;i++) lboDados.Items.Add(linhas[i]);
-                foreach (string linha in linhas) lViewDados.Items.Add(linha);
 
+                //Divide o texto em linhas igual ao outro exercicio em feito na aula
+                string[] linhas = textoLido.Split('\n');
 
+                //Limpa o ListView antes de adicionar novos dados
+                lViewDados.Items.Clear();
+
+                //Percorre as linhas de 4 em 4 (cada animal tem 4 linhas) mesmos passos do visualg apenas adaptando
+                for (int i = 0; i < linhas.Length; i += 4)
+                {
+                    // Verifica se existem pelo menos 4 linhas restantes
+                    if (i + 3 >= linhas.Length) break;
+
+                    // Remove espaços/quebras extras usando "Trim()"
+                    //Adiciona as outras colunas no listveiw tipo matriz no visualg
+                    //linhas[i] → pega a linha atual(Nome)
+                    //linhas[i + 1] → próxima linha(Tipo)
+                    //linhas[i + 2] → próxima(Raça)
+                    //linhas[i + 3] → próxima(Idade
+                    string nome = linhas[i].Trim();
+                    string tipo = linhas[i + 1].Trim();
+                    string raca = linhas[i + 2].Trim();
+                    string idade = linhas[i + 3].Trim();
+
+                    //Cria um item com a primeira coluna (Nome)
+                    ListViewItem item = new ListViewItem(nome);
+
+                    //Adiciona as outras colunas no listveiw
+                    item.SubItems.Add(tipo);
+                    item.SubItems.Add(raca);
+                    item.SubItems.Add(idade);
+
+                    //Adiciona o item no ListView
+                    lViewDados.Items.Add(item);
+                }
             }
-            //Caso aconteça qualquer erro no try, vou pegar esse erro
             catch (Exception erro)
             {
-                //Qualquer erro que aparecer, vou visualizar
+                // Caso ocorra erro, exibe a mensagem
                 MessageBox.Show(erro.Message);
-
             }
         }
     }
