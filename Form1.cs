@@ -35,16 +35,17 @@ namespace WinformsPetLove
             //Mostra linhas de grade
             lViewDados.GridLines = true;
 
-            //Adiciona colunas no ListView
+            //Adiciona colunas no ListView  e os valores é as posições
             lViewDados.Columns.Add("Nome", 120);
             lViewDados.Columns.Add("Tipo", 100);
             lViewDados.Columns.Add("Raça", 150);
             lViewDados.Columns.Add("Idade", 80);
         }
-
-        /// <summary>
-        /// Evento do botão que lê o arquivo e exibe os dados
-        /// </summary>
+         /// <summary>
+         /// Evento do botão que quando utilizado lê o arquivo e exibe os dados
+         /// </summary>
+         /// <param name="sender"></param>
+         /// <param name="e"></param>
         private void btnObterDados_Click(object sender, EventArgs e)
         {
             //Define o título da janela de seleção
@@ -67,7 +68,8 @@ namespace WinformsPetLove
                 //Limpa o ListView antes de adicionar novos dados
                 lViewDados.Items.Clear();
 
-                //Percorre as linhas de 4 em 4 (cada animal tem 4 linhas) mesmos passos do visualg apenas adaptando
+                //Percorre as linhas de 4 em 4 (cada animal tem 4 linhas) mesmos passos do visualg apenas adaptando, não utilizei o foreach pq ele n era o melhor p usar
+                //Pois ele pega uma linha por linha ou seja é melhor usando quanto sao elementos que sao juntos, ja usando o for é melhor pq nele da p controlar em 4 linhas mas se fosse usar foreach era melhor com listbox 
                 for (int i = 0; i < linhas.Length; i += 4)
                 {
                     // Verifica se existem pelo menos 4 linhas restantes
